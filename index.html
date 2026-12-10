@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+        <div>
+          <h1>StudyFlow</h1>
+          <p class="subtitle">Student Task &amp; Assignment Dashboard</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <span id="current-date" class="date-badge"></span>
+      </div>
+    </header>
+
+    <!-- Stats Dashboard Grid -->
+    <section class="stats-grid" aria-label="Task statistics">
+      <article class="stat-card stat-total">
+        <div class="stat-header">
+          <span class="stat-label">Total Tasks</span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="total-tasks">0</div>
+        <p class="stat-caption">All scheduled coursework</p>
+      </article>
+
+      <article class="stat-card stat-completed">
+        <div class="stat-header">
+          <span class="stat-label">Completed Tasks</span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="completed-tasks">0</div>
+        <p class="stat-caption">Finished &amp; checked off</p>
+      </article>
+
+      <article class="stat-card stat-pending">
+        <div class="stat-header">
+          <span class="stat-label">Remaining</span>
+          <span class="stat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </span>
+        </div>
+        <div class="stat-value" id="pending-tasks">0</div>
+        <p class="stat-caption">Still in progress</p>
+      </article>
+
+      <article class="stat-card stat-progress">
+        <div class="stat-header">
+          <span class="stat-label">Completion Rate</span>
+          <span class="stat-percent" id="completion-percent">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-container">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="stat-caption" id="progress-caption">Add your first task to start</p>
+      </article>
+    </section>
+
+    <!-- Main Dashboard Workspace -->
+    <main class="dashboard-main">
+      <!-- Add Task Card -->
+      <section class="panel form-panel" aria-labelledby="add-task-heading">
+        <div class="panel-header">
+          <h2 id="add-task-heading">Add New Task</h2>
+          <p>Break down assignments, readings, or exam prep.</p>
+        </div>
+
+        <form id="task-form" class="task-form" novalidate>
+          <div class="form-group">
+            <label for="task-title">Task Title <span class="required">*</span></label>
+            <input
+              type="text"
+              id="task-title"
+              name="title"
+              placeholder="e.g., Complete Calculus Problem Set 4"
+              maxlength="120"
+              required
+              autocomplete="off"
+            />
+            <span class="input-error" id="title-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="task-subject">Subject</label>
+              <select id="task-subject" name="subject">
+                <option value="General">General</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Science">Science</option>
+                <option value="Literature">Literature</option>
+                <option value="History">History</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-due">Due Date <span class="optional">(Optional)</span></label>
+            <input type="date" id="task-due" name="dueDate" />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Task
+          </button>
+        </form>
+      </section>
+
+      <!-- Task List Panel -->
+      <section class="panel tasks-panel" aria-labelledby="task-list-heading">
+        <div class="tasks-toolbar">
+          <div>
+            <h2 id="task-list-heading">My Study Tasks</h2>
+            <p class="toolbar-subtitle" id="list-summary">Manage and track your daily goals</p>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+              <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+            </div>
+
+            <button type="button" id="clear-completed-btn" class="btn-ghost" hidden>
+              Clear Completed
+            </button>
+          </div>
+        </div>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+          </div>
+          <h3 id="empty-title">No tasks yet</h3>
+          <p id="empty-message">Add an assignment, lab report, or study session using the form to get started.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
